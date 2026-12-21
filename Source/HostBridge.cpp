@@ -9,6 +9,7 @@
 #endif
 
 #include "HostBridge.h"
+#include <cstring>
 
 namespace HostBridge
 {
