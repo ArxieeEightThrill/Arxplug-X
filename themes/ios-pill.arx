@@ -1,0 +1,10 @@
+{
+  "arx": 1,
+  "name": "iOS Pill (kecil)",
+  "author": "Arsii & Claude",
+  "layout": "pill",
+  "glass": { "tint": "#3B5BFF", "tint2": "#1A2FB8", "opacity": 0.62, "topGlow": 0.6, "borderOpacity": 0.6 },
+  "colors": { "text": "#FFFFFF", "textDim": "#FFFFFFB8", "accent": "#FFFFFF", "track": "#FFFFFF33", "icon": "#FFFFFF" },
+  "viz": { "style": "bars", "opacity": 0.12, "bars": 40 },
+  "wallpaper": ["#3A6FD8", "#1C3FA8", "#0B1E6B"]
+}
