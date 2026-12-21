@@ -28,7 +28,7 @@ juce_add_plugin(arxplug_X
     COMPANY_WEBSITE "https://github.com/ArxieeEightThrill"
     PLUGIN_MANUFACTURER_CODE Arsi
     PLUGIN_CODE ArxX
-    FORMATS VST3
+    FORMATS VST3 Standalone
     PRODUCT_NAME "arxplug-X"
     PLUGIN_NAME "arxplug-X"
     DESCRIPTION "Music player overlay ala macOS/iOS - by Arsii & Claude"
@@ -70,5 +70,8 @@ if(MSVC)
     set_property(TARGET arx_themes PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     if(TARGET arxplug_X_VST3)
         set_property(TARGET arxplug_X_VST3 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    endif()
+    if(TARGET arxplug_X_Standalone)
+        set_property(TARGET arxplug_X_Standalone PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     endif()
 endif()

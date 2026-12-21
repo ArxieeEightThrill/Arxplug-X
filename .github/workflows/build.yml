@@ -1,4 +1,4 @@
-name: Build arxplug-X (Windows VST3)
+name: Build arxplug-X (Windows Standalone & VST3)
 
 on:
   push:
@@ -14,17 +14,24 @@ jobs:
         run: cmake -B build -A x64
 
       - name: Build
-        run: cmake --build build --config Release --target arxplug_X_VST3 --parallel
+        run: cmake --build build --config Release --target arxplug_X_VST3 arxplug_X_Standalone --parallel
 
-      - name: Package
+      - name: Package & Build Installer
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item -Recurse "build/arxplug_X_artefacts/Release/VST3/arxplug-X.vst3" "dist/"
+          Copy-Item "build/arxplug_X_artefacts/Release/Standalone/arxplug-X.exe" "dist/"
           Copy-Item -Recurse themes "dist/themes"
           Copy-Item docs/ARX_FORMAT.md "dist/"
 
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc installer/arxplug-X.iss
+
       - uses: actions/upload-artifact@v4
         with:
-          name: arxplug-X-windows-vst3
+          name: arxplug-X-windows
           path: dist
