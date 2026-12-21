@@ -1,0 +1,16 @@
+{
+  "arx": 1,
+  "name": "iOS Brat Green Glass",
+  "author": "Arsii & Claude",
+  "layout": "tall",
+  "size": { "w": 320, "h": 470 },
+  "corner": 40,
+  "glass": { "tint": "#49A617", "tint2": "#1B4D0B", "opacity": 0.78, "topGlow": 0.48, "borderOpacity": 0.45 },
+  "shadow": { "opacity": 0.32, "radius": 24, "offsetY": 10 },
+  "colors": { "text": "#FFFFFF", "textDim": "#FFFFFF99", "accent": "#FFFFFFD8", "track": "#FFFFFF30", "icon": "#FFFFFF" },
+  "art": { "corner": 0.045, "pulse": 0.03 },
+  "viz": { "style": "none" },
+  "progress": { "height": 6, "knob": false },
+  "icons": { "style": "double", "size": 32 },
+  "wallpaper": ["#FBD1B5", "#F4918B", "#2A5C74", "#001825"]
+}

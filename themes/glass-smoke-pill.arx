@@ -1,0 +1,13 @@
+{
+  "arx": 1,
+  "name": "Glass Smoke Pill",
+  "author": "Arsii & Claude",
+  "layout": "pill",
+  "corner": 48,
+  "glass": { "tint": "#8E929B", "tint2": "#4A4E57", "opacity": 0.50, "topGlow": 0.62, "borderOpacity": 0.68 },
+  "shadow": { "opacity": 0.28, "radius": 20, "offsetY": 8 },
+  "colors": { "text": "#FFFFFF", "textDim": "#FFFFFFB8", "accent": "#34C759", "track": "#FFFFFF36", "icon": "#FFFFFF" },
+  "art": { "corner": 0.30, "pulse": 0.06 },
+  "viz": { "style": "bars", "opacity": 0.16, "color": "#34C759", "bars": 40 },
+  "wallpaper": ["#FBD1B5", "#F4918B", "#2A5C74", "#001825"]
+}

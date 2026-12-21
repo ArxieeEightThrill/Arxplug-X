@@ -1,0 +1,14 @@
+{
+  "arx": 1,
+  "name": "Glass Frost Light",
+  "author": "Arsii & Claude",
+  "layout": "wide",
+  "corner": 34,
+  "glass": { "tint": "#FFFFFF", "tint2": "#DCE6F5", "opacity": 0.42, "topGlow": 0.72, "borderOpacity": 0.85 },
+  "shadow": { "opacity": 0.24, "radius": 22, "offsetY": 8 },
+  "colors": { "text": "#FFFFFF", "textDim": "#FFFFFFCC", "accent": "#0088FF", "track": "#FFFFFF4D", "icon": "#FFFFFF" },
+  "art": { "corner": 0.26, "pulse": 0.05 },
+  "viz": { "style": "bars", "opacity": 0.14, "color": "#FFFFFF", "bars": 56 },
+  "progress": { "height": 6, "knob": true },
+  "wallpaper": ["#FBD1B5", "#F4918B", "#2A5C74", "#001825"]
+}
