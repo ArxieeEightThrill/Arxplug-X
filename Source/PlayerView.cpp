@@ -144,17 +144,18 @@ void PlayerView::computeLayout()
     {
         const float side = W - 2 * pad;
         artRect    = theme.artShow ? Rectangle<float> (pad, pad, side, side) : Rectangle<float>();
-        const float ty = theme.artShow ? pad + side + 16.f : pad + 4.f;
+        const float ty = theme.artShow ? pad + side + 18.f : pad + 4.f;
         titleRect  = { pad, ty, W - 2 * pad, theme.titleSize * 1.35f };
-        artistRect = { pad, titleRect.getBottom(), W - 2 * pad, theme.artistSize * 1.35f };
-        const float barY = H - 86.f;
+        artistRect = { pad, titleRect.getBottom() + 1.f, W - 2 * pad, theme.artistSize * 1.35f };
+        const float bottomArea = jmin (124.f, H * 0.25f);
+        const float barY = H - bottomArea;
         barRect    = { pad, barY, W - 2 * pad, theme.progressH };
-        elapsedRect = { pad, barY + 10.f, 100.f, 20.f };
-        remainRect  = { W - pad - 100.f, barY + 10.f, 100.f, 20.f };
-        const float cy = H - 26.f;
+        elapsedRect = { pad, barY + theme.progressH + 8.f, 100.f, 18.f };
+        remainRect  = { W - pad - 100.f, barY + theme.progressH + 8.f, 100.f, 18.f };
+        const float cy = H - bottomArea * 0.42f;
         setBtn (btnPlay, W * .5f, cy, true);
-        setBtn (btnPrev, W * .5f - 68.f, cy, theme.showPrev);
-        setBtn (btnNext, W * .5f + 68.f, cy, theme.showNext);
+        setBtn (btnPrev, W * .5f - 74.f, cy, theme.showPrev);
+        setBtn (btnNext, W * .5f + 74.f, cy, theme.showNext);
         setBtn (btnRestart, pad + 16.f, cy, theme.showRestart);
         setBtn (btnShare, W - pad - 16.f, cy, theme.showShare);
     }
@@ -516,22 +517,23 @@ void PlayerView::paintArt (Graphics& g)
         g.fillPath (rp);
 
         // ikon not
-        const float w = r.getWidth(), cx = r.getCentreX(), cy = r.getCentreY();
+        const float w = r.getWidth() * 0.72f, cx = r.getCentreX(), cy = r.getCentreY();
         const float headW = w * 0.24f, headH = w * 0.18f;
         const Rectangle<float> head (cx - w * 0.14f - headW * 0.5f, cy + w * 0.16f, headW, headH);
-        const float stemX = head.getRight() - w * 0.045f, stemTop = cy - w * 0.24f;
+        const float stemW = w * 0.048f;
+        const float stemX = head.getRight() - stemW, stemTop = cy - w * 0.24f;
 
-        g.setColour (Colours::white.withAlpha (0.92f));
+        g.setColour (Colours::white.withAlpha (0.42f));
         g.fillEllipse (head);
-        g.fillRect (stemX, stemTop, w * 0.045f, head.getCentreY() - stemTop);
+        g.fillRoundedRectangle (stemX, stemTop, stemW, head.getCentreY() - stemTop, stemW * 0.5f);
 
         Path flag;
-        flag.startNewSubPath (stemX + w * 0.045f, stemTop);
+        flag.startNewSubPath (stemX + stemW * 0.5f, stemTop + stemW * 0.4f);
         flag.cubicTo (stemX + w * 0.22f, stemTop + w * 0.04f, stemX + w * 0.24f, stemTop + w * 0.18f, stemX + w * 0.12f, stemTop + w * 0.27f);
-        g.strokePath (flag, PathStrokeType (w * 0.05f, PathStrokeType::curved, PathStrokeType::rounded));
+        g.strokePath (flag, PathStrokeType (stemW, PathStrokeType::curved, PathStrokeType::rounded));
     }
 
-    g.setColour (Colours::white.withAlpha (0.28f));
+    g.setColour (Colours::white.withAlpha (0.12f));
     g.strokePath (rp, PathStrokeType (1.f));
 }
 
@@ -539,7 +541,6 @@ void PlayerView::drawIcon (Graphics& g, int id, Point<float> c, float sz, bool i
 {
     Path p;
     const float h = sz * 0.5f;
-    const PathStrokeType soft (sz * 0.10f, PathStrokeType::curved, PathStrokeType::rounded);
 
     switch (id)
     {
@@ -554,8 +555,7 @@ void PlayerView::drawIcon (Graphics& g, int id, Point<float> c, float sz, bool i
             else
             {
                 p.addTriangle (c.x - sz * 0.30f, c.y - h, c.x - sz * 0.30f, c.y + h, c.x + sz * 0.48f, c.y);
-                g.fillPath (p);
-                g.strokePath (p, soft);
+                g.fillPath (p.createPathWithRoundedCorners (sz * 0.14f));
             }
             break;
 
@@ -575,8 +575,7 @@ void PlayerView::drawIcon (Graphics& g, int id, Point<float> c, float sz, bool i
             if (id == btnNext)
                 p.applyTransform (AffineTransform::scale (-1.f, 1.f, c.x, c.y));
 
-            g.fillPath (p);
-            g.strokePath (p, PathStrokeType (sz * 0.06f, PathStrokeType::curved, PathStrokeType::rounded));
+            g.fillPath (p.createPathWithRoundedCorners (sz * 0.08f));
             break;
         }
 
