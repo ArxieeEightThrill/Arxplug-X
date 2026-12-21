@@ -252,6 +252,16 @@ void PlayerView::timerCallback()
 //==============================================================================
 void PlayerView::paint (Graphics& g)
 {
+    if (overlayMode)
+    {
+        g.saveState();
+        g.addTransform (AffineTransform::scale (scale).translated (origin.x, origin.y));
+        paintStatic (g);
+        paintDynamic (g);
+        g.restoreState();
+        return;
+    }
+
     const float ps = (float) g.getInternalContext().getPhysicalPixelScaleFactor();
     const int pw = roundToInt (getWidth() * ps), ph = roundToInt (getHeight() * ps);
 
@@ -316,15 +326,23 @@ void PlayerView::paintStatic (Graphics& g)
     // bayangan (bagian di bawah kaca dikeluarkan supaya kaca tetap bening)
     if (theme.shadowOpacity > 0.f)
     {
-        g.saveState();
-        Path outside;
-        outside.addRectangle (Rectangle<float> (0.f, 0.f, W, H).expanded (140.f));
-        outside.addPath (cardPath, AffineTransform::scale (1.012f, 1.012f, W * 0.5f, H * 0.5f));   // sedikit lebih besar: hindari garis putus di tepi
-        outside.setUsingNonZeroWinding (false);
-        g.reduceClipRegion (outside, {});
-        DropShadow (theme.shadowColour.withAlpha (theme.shadowOpacity), roundToInt (theme.shadowRadius),
-                    { 0, roundToInt (theme.shadowOffsetY) }).drawForPath (g, cardPath);
-        g.restoreState();
+        if (overlayMode)
+        {
+            DropShadow (theme.shadowColour.withAlpha (theme.shadowOpacity), roundToInt (theme.shadowRadius),
+                        { 0, roundToInt (theme.shadowOffsetY) }).drawForPath (g, cardPath);
+        }
+        else
+        {
+            g.saveState();
+            Path outside;
+            outside.addRectangle (Rectangle<float> (0.f, 0.f, W, H).expanded (140.f));
+            outside.addPath (cardPath, AffineTransform::scale (1.012f, 1.012f, W * 0.5f, H * 0.5f));   // sedikit lebih besar: hindari garis putus di tepi
+            outside.setUsingNonZeroWinding (false);
+            g.reduceClipRegion (outside, {});
+            DropShadow (theme.shadowColour.withAlpha (theme.shadowOpacity), roundToInt (theme.shadowRadius),
+                        { 0, roundToInt (theme.shadowOffsetY) }).drawForPath (g, cardPath);
+            g.restoreState();
+        }
     }
 
     // badan kaca
