@@ -65,10 +65,10 @@ ArxTheme ArxTheme::fromJson (const juce::String& jsonText, juce::String& error)
     if (lay == "tall")
     {
         t.layout = Layout::tall;
-        t.baseW = 300.f; t.baseH = 432.f; t.corner = 40.f;
-        t.titleSize = 22.f; t.artistSize = 19.f; t.timeSize = 13.f;
+        t.baseW = 336.f; t.baseH = 542.f; t.corner = 42.f;
+        t.titleSize = 19.f; t.artistSize = 15.f; t.timeSize = 12.f;
         t.progressH = 6.f; t.knob = false;
-        t.iconStyle = "double"; t.iconSize = 30.f;
+        t.iconStyle = "double"; t.iconSize = 32.f;
         t.showRestart = false; t.showShare = false;
     }
     else if (lay == "pill")

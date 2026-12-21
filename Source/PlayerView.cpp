@@ -142,22 +142,23 @@ void PlayerView::computeLayout()
 
     if (theme.layout == ArxTheme::Layout::tall)
     {
-        const float side = W - 2 * pad;
-        artRect    = theme.artShow ? Rectangle<float> (pad, pad, side, side) : Rectangle<float>();
-        const float ty = theme.artShow ? pad + side + 18.f : pad + 4.f;
-        titleRect  = { pad, ty, W - 2 * pad, theme.titleSize * 1.35f };
-        artistRect = { pad, titleRect.getBottom() + 1.f, W - 2 * pad, theme.artistSize * 1.35f };
-        const float bottomArea = jmin (124.f, H * 0.25f);
+        const float tpad = 26.f;
+        const float side = W - 2 * tpad;
+        artRect    = theme.artShow ? Rectangle<float> (tpad, tpad, side, side) : Rectangle<float>();
+        const float ty = theme.artShow ? tpad + side + 22.f : tpad + 4.f;
+        titleRect  = { tpad, ty, W - 2 * tpad, theme.titleSize * 1.35f };
+        artistRect = { tpad, titleRect.getBottom() + 1.f, W - 2 * tpad, theme.artistSize * 1.35f };
+        const float bottomArea = jmin (138.f, H * 0.26f);
         const float barY = H - bottomArea;
-        barRect    = { pad, barY, W - 2 * pad, theme.progressH };
-        elapsedRect = { pad, barY + theme.progressH + 8.f, 100.f, 18.f };
-        remainRect  = { W - pad - 100.f, barY + theme.progressH + 8.f, 100.f, 18.f };
-        const float cy = H - bottomArea * 0.42f;
+        barRect    = { tpad, barY, W - 2 * tpad, theme.progressH };
+        elapsedRect = { tpad, barY + theme.progressH + 8.f, 100.f, 18.f };
+        remainRect  = { W - tpad - 100.f, barY + theme.progressH + 8.f, 100.f, 18.f };
+        const float cy = H - bottomArea * 0.44f;
         setBtn (btnPlay, W * .5f, cy, true);
-        setBtn (btnPrev, W * .5f - 74.f, cy, theme.showPrev);
-        setBtn (btnNext, W * .5f + 74.f, cy, theme.showNext);
-        setBtn (btnRestart, pad + 16.f, cy, theme.showRestart);
-        setBtn (btnShare, W - pad - 16.f, cy, theme.showShare);
+        setBtn (btnPrev, W * .5f - 78.f, cy, theme.showPrev);
+        setBtn (btnNext, W * .5f + 78.f, cy, theme.showNext);
+        setBtn (btnRestart, tpad + 16.f, cy, theme.showRestart);
+        setBtn (btnShare, W - tpad - 16.f, cy, theme.showShare);
     }
     else if (theme.layout == ArxTheme::Layout::pill)
     {
