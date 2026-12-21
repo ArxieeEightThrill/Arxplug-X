@@ -1,9 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
+set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)   # izinkan static runtime MSVC
 project(arxplug_X VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)   # izinkan static runtime MSVC
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 # Pakai JUCE lokal jika -DARX_JUCE_DIR=... diberikan, kalau tidak unduh otomatis.
 if(ARX_JUCE_DIR)
@@ -65,4 +68,7 @@ target_link_libraries(arxplug_X
 if(MSVC)
     set_property(TARGET arxplug_X PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     set_property(TARGET arx_themes PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    if(TARGET arxplug_X_VST3)
+        set_property(TARGET arxplug_X_VST3 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    endif()
 endif()
