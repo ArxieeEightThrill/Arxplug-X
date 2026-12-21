@@ -270,7 +270,7 @@ void PlayerView::paint (Graphics& g)
 void PlayerView::rebuildCache (float ps)
 {
     const int pw = jmax (1, roundToInt (getWidth() * ps)), ph = jmax (1, roundToInt (getHeight() * ps));
-    cache = Image (Image::ARGB, pw, ph, true);
+    cache = Image (Image::ARGB, pw, ph, true, SoftwareImageType());
 
     Graphics cg (cache);
     cg.addTransform (AffineTransform::scale (ps));
@@ -483,21 +483,19 @@ void PlayerView::paintArt (Graphics& g)
     Path rp;
     rp.addRoundedRectangle (r, corner);
 
-    g.saveState();
-    g.reduceClipRegion (rp, {});
-
     if (artImage.isValid())
     {
+        g.saveState();
+        g.reduceClipRegion (rp, {});
         g.setImageResamplingQuality (Graphics::highResamplingQuality);
         g.drawImage (artImage, r, RectanglePlacement::centred | RectanglePlacement::fillDestination);
+        g.restoreState();
     }
     else
     {
         g.setGradientFill (ColourGradient (theme.glassTint.brighter (0.7f), r.getX(), r.getY(),
                                            theme.glassTint2.darker (0.6f), r.getRight(), r.getBottom(), false));
-        g.fillRect (r);
-        g.setColour (Colours::white.withAlpha (0.10f));
-        g.fillEllipse (r.getX() - r.getWidth() * 0.2f, r.getY() - r.getHeight() * 0.3f, r.getWidth() * 1.1f, r.getHeight() * 1.0f);
+        g.fillPath (rp);
 
         // ikon not
         const float w = r.getWidth(), cx = r.getCentreX(), cy = r.getCentreY();
@@ -514,7 +512,6 @@ void PlayerView::paintArt (Graphics& g)
         flag.cubicTo (stemX + w * 0.22f, stemTop + w * 0.04f, stemX + w * 0.24f, stemTop + w * 0.18f, stemX + w * 0.12f, stemTop + w * 0.27f);
         g.strokePath (flag, PathStrokeType (w * 0.05f, PathStrokeType::curved, PathStrokeType::rounded));
     }
-    g.restoreState();
 
     g.setColour (Colours::white.withAlpha (0.28f));
     g.strokePath (rp, PathStrokeType (1.f));
