@@ -1,0 +1,30 @@
+name: Build arxplug-X (Windows VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --target arxplug_X_VST3 --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Recurse "build/arxplug_X_artefacts/Release/VST3/arxplug-X.vst3" "dist/"
+          Copy-Item -Recurse themes "dist/themes"
+          Copy-Item docs/ARX_FORMAT.md "dist/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arxplug-X-windows-vst3
+          path: dist
