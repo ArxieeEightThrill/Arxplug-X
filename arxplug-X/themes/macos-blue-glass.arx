@@ -1,0 +1,10 @@
+{
+  "arx": 1,
+  "name": "macOS Blue Glass",
+  "author": "Arsii & Claude",
+  "layout": "wide",
+  "glass": { "tint": "#3F7BFF", "tint2": "#1B3FD6", "opacity": 0.55, "topGlow": 0.7, "borderOpacity": 0.65 },
+  "colors": { "text": "#FFFFFF", "textDim": "#FFFFFFC8", "accent": "#FFFFFF", "track": "#FFFFFF40", "icon": "#FFFFFF" },
+  "viz": { "style": "bars", "opacity": 0.16, "bars": 56 },
+  "wallpaper": ["#A9CDF8", "#2F72E6", "#0A32C4"]
+}
