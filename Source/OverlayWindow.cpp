@@ -81,7 +81,7 @@ void OverlayWindow::apply()
     else
     {
         // ukuran berubah (skala/tema): pertahankan titik tengah
-        topLeft = Rectangle<int> (size.x, size.y).withCentre (getBounds().getCentre()).getPosition();
+        topLeft = juce::Rectangle<int> (size.x, size.y).withCentre (getBounds().getCentre()).getPosition();
     }
 
     if (firstTime || (int) ghost != appliedGhost)
@@ -117,7 +117,7 @@ void OverlayWindow::apply()
     }
     else
     {
-        setBounds (Rectangle<int> (topLeft.x, topLeft.y, size.x, size.y));
+        setBounds (juce::Rectangle<int> (topLeft.x, topLeft.y, size.x, size.y));
     }
 
     const auto pos = getPosition();
